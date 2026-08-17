@@ -3,6 +3,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from config.urls import YA_URL
+import allure
 
 
 class OrderPage(BasePage):
@@ -28,9 +29,11 @@ class OrderPage(BasePage):
     order_confirmation_modal_header = [By.CSS_SELECTOR, "div.Order_ModalHeader__3FDaJ"]
     yandex_logo = [By.XPATH, "//img[@src='/assets/ya.svg' and @alt='Yandex']"]
 
+    @allure.step("Клик по первой кнопке 'Заказать'")
     def click_first_button(self):
         self.click_element(self.first_order_button)
 
+    @allure.step("Клик по второй кнопке 'Заказать'")
     def click_second_button(self):
         """
         Прокручивает страницу до второй кнопки 'Заказать',
@@ -39,18 +42,23 @@ class OrderPage(BasePage):
         self.scroll_to_element(self.second_order_button)
         self.click_element(self.second_order_button)
 
+    @allure.step("Ввод имени: {name}")
     def set_name(self, name):
         self.send_keys_to_element(self.name, name)
 
+    @allure.step("Ввод фамилии: {surname}")
     def set_surname(self, surname):
         self.send_keys_to_element(self.surname, surname)
 
+    @allure.step("Ввод адреса: {address}")
     def set_address(self, address):
         self.send_keys_to_element(self.address, address)
 
+    @allure.step("Ввод телефона: {phone}")
     def set_phone(self, phone):
         self.send_keys_to_element(self.phone, phone)
 
+    @allure.step("Ввод станции метро: {station_name}")
     def set_station(self, station_name):
         station_input_element = self.find_element(self.station_input)
         station_input_element.click()
@@ -58,9 +66,11 @@ class OrderPage(BasePage):
         station_input_element.send_keys(Keys.ARROW_DOWN)
         station_input_element.send_keys(Keys.ENTER)
 
+    @allure.step("Клик по кнопке 'Далее'")
     def click_next_button(self):
         self.click_element(self.next_button)
 
+    @allure.step("Ввод даты: {date_str}")
     def set_date(self, date_str):
         """
         Вводит дату и закрывает календарь, кликнув по телу страницы (body).
@@ -71,6 +81,7 @@ class OrderPage(BasePage):
         self.click_element(self.body_element)
         print(f"Дата установлена: {date_str}, календарь закрыт кликом по body.")
 
+    @allure.step("Выбор срока аренды: {desired_duration_text}")
     def set_duration(self, desired_duration_text='двое суток'):
         """
         Открывает dropdown "Срок аренды" и выбирает указанную опцию.
@@ -85,21 +96,26 @@ class OrderPage(BasePage):
         except Exception as e:
             raise
 
+    @allure.step("Клик по чекбоксу цвета (серый)")
     def set_color(self):
         self.click_element(self.color)
 
+    @allure.step("Ввод комментария: {comment}")
     def set_comment(self, comment):
         self.send_keys_to_element(self.comment, comment)
 
+    @allure.step("Клик по кнопке завершения заказа")
     def click_final_order_button(self):
         self.click_element(self.final_order_button)
 
+    @allure.step("Клик по кнопке 'Да' в модальном окне подтверждения")
     def click_confirm_yes_button(self):
         """
         Находит кнопку 'Да' во всплывающем окне и кликает по ней.
         """
         self.click_element(self.confirm_yes_button)
 
+    @allure.step("Проверка видимости модального окна подтверждения заказа")
     def verify_order_confirmation_modal_is_visible(self):
         """
         Проверяет видимость заголовка модального окна подтверждения заказа.
@@ -108,6 +124,7 @@ class OrderPage(BasePage):
         is_visible = self.is_element_visible(self.order_confirmation_modal_header)
         assert is_visible, "Элемент заголовка модального окна не найден или не видим"
 
+    @allure.step("Клик по логотипу Яндекса и проверка открытия нового окна")
     def click_yandex_logo_and_verify_new_window(self):
         """
         Кликает по логотипу Яндекса и проверяет, что открывается новое окно с https://ya.ru/
