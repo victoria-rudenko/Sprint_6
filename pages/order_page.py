@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.keys import Keys
+from config.urls import YA_URL
 
 
 class OrderPage:
@@ -144,7 +145,7 @@ class OrderPage:
         assert len(new_window_handle) == 1, f"Ожидалось одно новое окно, найдено: {len(new_window_handle)}"
         new_window_handle = list(new_window_handle)[0]
         self.driver.switch_to.window(new_window_handle)
-        expected_url_part = "https://ya.ru/"
+        expected_url_part = YA_URL
         try:
             self.wait.until(EC.url_contains(expected_url_part))
         except TimeoutException:

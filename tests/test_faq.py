@@ -1,5 +1,6 @@
 import pytest
 from pages.faq_page import FAQPage
+from config.urls import BASE_URL
 
 
 class TestFAQAnswers:
@@ -18,7 +19,7 @@ class TestFAQAnswers:
         (7, "Да, обязательно. Всем самокатов! И Москве, и Московской области."),
     ])
     def test_answer(self, driver, question_num, expected_text):
-        driver.get('https://qa-scooter.education-services.ru/')
+        driver.get(BASE_URL)
         faq_page = FAQPage(driver)
 
         faq_page.wait_for_page_load()

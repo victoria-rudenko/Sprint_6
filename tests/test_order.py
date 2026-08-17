@@ -1,10 +1,11 @@
 from pages.order_page import OrderPage
+from config.urls import BASE_URL
 
 
 class TestOrder:
 
     def test_order_first_button(self, driver):
-        driver.get('https://qa-scooter.education-services.ru/')
+        driver.get(BASE_URL)
         order_page = OrderPage(driver)
         order_page.wait_for_page_load()
         order_page.click_first_button()
@@ -22,7 +23,7 @@ class TestOrder:
         order_page.click_confirm_yes_button()
 
     def test_order_second_button(self, driver):
-        driver.get('https://qa-scooter.education-services.ru/')
+        driver.get(BASE_URL)
         order_page = OrderPage(driver)
         order_page.wait_for_page_load()
         order_page.click_second_button()
@@ -43,7 +44,7 @@ class TestOrder:
         """
         Тест, проверяющий, что клик по логотипу Яндекса открывает новое окно с ya.ru.
         """
-        driver.get('https://qa-scooter.education-services.ru/')
+        driver.get(BASE_URL)
         order_page = OrderPage(driver)
         order_page.wait_for_page_load()
         # Вызываем метод, который выполняет клик и проверку
