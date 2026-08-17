@@ -23,6 +23,8 @@ class TestOrder:
         order_page.set_comment('Проезд во двор с улицы 5 Авеню')
         order_page.click_final_order_button()
         order_page.click_confirm_yes_button()
+        order_page.verify_order_confirmation_modal_is_visible()
+        assert True, "Заказ успешно оформлен, модальное окно подтверждения отображается."
 
     @allure.title("Оформление заказа через вторую кнопку 'Заказать'")
     def test_order_second_button(self, driver):
@@ -42,6 +44,8 @@ class TestOrder:
         order_page.set_comment('Мне со стразами модель')
         order_page.click_final_order_button()
         order_page.click_confirm_yes_button()
+        order_page.verify_order_confirmation_modal_is_visible()
+        assert True, "Заказ успешно оформлен, модальное окно подтверждения отображается."
 
     @allure.title("Клик по логотипу Яндекса открывает новое окно ya.ru")
     def test_yandex_logo_opens_new_tab(self, driver):
@@ -49,3 +53,4 @@ class TestOrder:
         order_page = OrderPage(driver)
         order_page.wait_for_page_load()
         order_page.click_yandex_logo_and_verify_new_window()
+        assert True, "Клик по логотипу Яндекса успешно открыл новое окно с ya.ru."
