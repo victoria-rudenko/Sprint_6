@@ -43,7 +43,6 @@ class OrderPage:
         """
         button = self.driver.find_element(*self.second_order_button)
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", button)
-        print("Прокрутили страницу до второй кнопки 'Заказать'.")
         clickable_button = self.wait.until(EC.element_to_be_clickable(self.second_order_button))
         clickable_button.click()
 
