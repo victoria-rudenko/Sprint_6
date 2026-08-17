@@ -1,9 +1,10 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import ElementClickInterceptedException
+from .base_page import BasePage
 
 
-class FAQPage:
+class FAQPage(BasePage):
 
     question_0 = [By.ID, "accordion__heading-0"]
     question_1 = [By.ID, "accordion__heading-1"]
@@ -23,15 +24,15 @@ class FAQPage:
     answer_6 = [By.ID, "accordion__panel-6"]
     answer_7 = [By.ID, "accordion__panel-7"]
 
-    def __init__(self, driver):
-        self.driver = driver
-
     def _click_question_by_num(self, num):
         locator = getattr(self, f"question_{num}")
-        element = WebDriverWait(self.driver, 10).until(
-            EC.element_to_be_clickable(locator)
-        )
-        self.driver.execute_script("arguments[0].click();", element)
+        # Прокручиваем к элементу перед кликом
+        self.scroll_to_element(locator)
+        element = self.find_element(locator)
+        try:
+            element.click()
+        except ElementClickInterceptedException:
+            self.driver.execute_script("arguments[0].click();", element)
 
     def click_question_0(self): self._click_question_by_num(0)
     def click_question_1(self): self._click_question_by_num(1)
@@ -42,16 +43,11 @@ class FAQPage:
     def click_question_6(self): self._click_question_by_num(6)
     def click_question_7(self): self._click_question_by_num(7)
 
-    def wait_for_page_load(self):
-        WebDriverWait(self.driver, 10).until(
-            lambda driver: driver.execute_script("return document.readyState") == "complete"
-        )
-
     def wait_for_load_answer(self, num):
         locator = (By.ID, f"accordion__panel-{num}")
-        WebDriverWait(self.driver, 3).until(EC.visibility_of_element_located(locator))
+        self.wait.until(EC.visibility_of_element_located(locator))
 
     def get_answer_text(self, num):
         locator = getattr(self, f"answer_{num}")
-        element = self.driver.find_element(*locator)
+        element = self.find_element(locator)
         return element.text
