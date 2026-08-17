@@ -1,9 +1,11 @@
+import allure
 from pages.order_page import OrderPage
 from config.urls import BASE_URL
 
 
 class TestOrder:
 
+    @allure.title("Оформление заказа через первую кнопку 'Заказать'")
     def test_order_first_button(self, driver):
         driver.get(BASE_URL)
         order_page = OrderPage(driver)
@@ -22,6 +24,7 @@ class TestOrder:
         order_page.click_final_order_button()
         order_page.click_confirm_yes_button()
 
+    @allure.title("Оформление заказа через вторую кнопку 'Заказать'")
     def test_order_second_button(self, driver):
         driver.get(BASE_URL)
         order_page = OrderPage(driver)
@@ -40,12 +43,9 @@ class TestOrder:
         order_page.click_final_order_button()
         order_page.click_confirm_yes_button()
 
+    @allure.title("Клик по логотипу Яндекса открывает новое окно ya.ru")
     def test_yandex_logo_opens_new_tab(self, driver):
-        """
-        Тест, проверяющий, что клик по логотипу Яндекса открывает новое окно с ya.ru.
-        """
         driver.get(BASE_URL)
         order_page = OrderPage(driver)
         order_page.wait_for_page_load()
-        # Вызываем метод, который выполняет клик и проверку
         order_page.click_yandex_logo_and_verify_new_window()

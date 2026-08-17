@@ -1,10 +1,12 @@
 import pytest
+import allure
 from pages.faq_page import FAQPage
 from config.urls import BASE_URL
 
 
 class TestFAQAnswers:
 
+    @allure.title("Проверка ответа на вопрос №{question_num}")
     @pytest.mark.parametrize("question_num, expected_text", [
         (0, "Сутки — 400 рублей. Оплата курьеру — наличными или картой."),
         (1,
@@ -24,14 +26,11 @@ class TestFAQAnswers:
 
         faq_page.wait_for_page_load()
 
-        # Клик на нужный вопрос
         click_method_name = f"click_question_{question_num}"
         click_method = getattr(faq_page, click_method_name)
         click_method()
 
-        # Ждем, пока ответ станет видимым
         faq_page.wait_for_load_answer(question_num)
 
-        # Получаем текст ответа
         actual_text = faq_page.get_answer_text(question_num)
         assert actual_text == expected_text, f"Для вопроса {question_num} ожидался ответ: '{expected_text}', но получен: '{actual_text}'"
