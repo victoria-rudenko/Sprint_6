@@ -79,7 +79,6 @@ class OrderPage(BasePage):
         date_input_element.click()
         date_input_element.send_keys(date_str)
         self.click_element(self.body_element)
-        print(f"Дата установлена: {date_str}, календарь закрыт кликом по body.")
 
     @allure.step("Выбор срока аренды: {desired_duration_text}")
     def set_duration(self, desired_duration_text='двое суток'):
