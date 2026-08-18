@@ -22,7 +22,7 @@ class OrderPage(BasePage):
     final_order_button = (By.CSS_SELECTOR, "button[class='Button_Button__ra12g Button_Middle__1CSJM']")
     station_input = [By.XPATH, "//input[@autocomplete='on' and @placeholder='* Станция метро']"]
     duration_dropdown_trigger = [By.XPATH, "//div[@class='Dropdown-control' and @aria-haspopup='listbox']"]
-    duration_option_two_days = [By.XPATH, "//div[@class='Dropdown-option' and text()='двое суток']"]
+    duration_option_template = [By.XPATH, "//div[@class='Dropdown-option' and text()='{}']"]
     duration_menu_container = [By.XPATH, "//div[@class='Dropdown-menu' and @aria-expanded='true']"]
     body_element = [By.TAG_NAME, "body"]
     confirm_yes_button = [By.XPATH, "//button[@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Да']"]
@@ -89,9 +89,9 @@ class OrderPage(BasePage):
         """
         self.click_element(self.duration_dropdown_trigger)
         self.wait.until(EC.visibility_of_element_located(self.duration_menu_container))
-        option_locator = (By.XPATH, f"//div[@class='Dropdown-option' and text()='{desired_duration_text}']")
+        formatted_option_locator = (self.duration_option_template[0], self.duration_option_template[1].format(desired_duration_text))
         try:
-            self.click_element(option_locator)
+            self.click_element(formatted_option_locator)
         except Exception as e:
             raise
 
