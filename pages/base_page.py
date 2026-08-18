@@ -2,6 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common import TimeoutException
+from selenium.common.exceptions import ElementClickInterceptedException
 
 
 class BasePage:
@@ -19,6 +20,13 @@ class BasePage:
     def click_element(self, locator):
         element = self.wait.until(EC.element_to_be_clickable(locator))
         element.click()
+
+    def click_with_js_fallback(self, locator):
+        element = self.find_element(locator)
+        try:
+            element.click()
+        except ElementClickInterceptedException:
+            self.driver.execute_script("arguments[0].click();", element)
 
     def send_keys_to_element(self, locator, text):
         element = self.find_element(locator)

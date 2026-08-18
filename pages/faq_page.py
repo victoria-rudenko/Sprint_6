@@ -28,15 +28,8 @@ class FAQPage(BasePage):
     @allure.step("Кликаем на вопрос №{num}")
     def _click_question_by_num(self, num):
         locator = getattr(self, f"question_{num}")
-        # Прокручиваем к элементу перед кликом
         self.scroll_to_element(locator)
-        element = self.find_element(locator)
-        try:
-            # Пробуем обычный клик
-            element.click()
-        except ElementClickInterceptedException:
-            # Если обычный клик не сработал, используем JS
-            self.driver.execute_script("arguments[0].click();", element)
+        self.click_with_js_fallback(locator)
 
     @allure.step("Клик на первый вопрос")
     def click_question_0(self): self._click_question_by_num(0)
